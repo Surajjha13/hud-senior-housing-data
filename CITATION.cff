@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this data, please credit SeniorGovBenefits and HUD."
+title: "HUD-assisted senior housing properties in the United States"
+type: dataset
+version: 1.0.0
+authors:
+  - name: SeniorGovBenefits
+    website: "https://seniorgovbenefits.com/"
+license: CC-BY-4.0
+url: "https://surajjha13.github.io/hud-senior-housing-data/"
+repository-code: "https://github.com/Surajjha13/hud-senior-housing-data"

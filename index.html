@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUD Senior Housing List: 10,187 Properties by City and State</title>
+<meta name="description" content="Search 10,187 HUD-assisted senior housing properties by city, ZIP code or name, with phone numbers and unit counts. Free CSV download.">
+<link rel="canonical" href="https://surajjha13.github.io/hud-senior-housing-data/">
+<link rel="icon" href="favicon.jpg">
+<meta property="og:title" content="HUD senior housing list: 10,187 properties by city and state">
+<meta property="og:description" content="Search HUD-assisted senior housing by city, ZIP code or name, or download the list as a CSV file.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://surajjha13.github.io/hud-senior-housing-data/">
+<meta property="og:image" content="https://surajjha13.github.io/hud-senior-housing-data/images/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"HUD-assisted senior housing properties in the United States","description":"10,187 HUD-assisted multifamily properties whose main population HUD lists as elderly, in the 50 states and DC, with address, phone, unit count, client group and 202/811 portfolio status, plus a table of state totals.","url":"https://surajjha13.github.io/hud-senior-housing-data/","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"version":"1.0.0","spatialCoverage":"United States","temporalCoverage":"2026-09","creator":{"@type":"Organization","name":"SeniorGovBenefits","url":"https://seniorgovbenefits.com/"},"isBasedOn":"https://hudgis-hud.opendata.arcgis.com/datasets/HUD::multifamily-properties-assisted/about","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://surajjha13.github.io/hud-senior-housing-data/data/hud-senior-properties.csv"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://surajjha13.github.io/hud-senior-housing-data/data/senior-housing-by-state.csv"}]}
+</script>
+<style>
+@font-face{font-family:'Public Sans';font-weight:400 800;font-display:swap;src:url(fonts/public-sans-latin.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-weight:400 800;font-display:swap;src:url(fonts/source-serif-4-latin.woff2) format('woff2')}
+:root{--ink:#071C40;--navy:#0A286E;--gold:#DEA137;--slate:#2C3B55;--line:#B9C5D8;--mist:#F0F4F8}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.6 'Public Sans',Arial,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+a{color:var(--navy);text-underline-offset:3px}
+h1,h2{font-family:'Source Serif 4',Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);margin:0 0 14px;max-width:20ch}
+h2{font-size:30px;margin:0 0 12px}
+p{max-width:68ch;margin:0 0 16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.notice{background:var(--mist);font-size:16px}
+.notice p{margin:0;padding:10px 0;max-width:none}
+.finder{padding:44px 0 36px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:48px;align-items:start}
+label{display:block;font-weight:700;margin:0 0 6px}
+input[type=search],select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--navy);border-radius:6px;background:#fff;color:var(--ink);min-height:52px}
+.field{margin-bottom:18px}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;padding:6px 0}
+.check input{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:var(--navy)}
+.map{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.map button{aspect-ratio:1;border:0;border-radius:3px;padding:0;font:700 15px/1.1 'Public Sans',Arial,sans-serif;cursor:pointer;min-width:0;background:#E3E9F2;color:var(--ink)}
+.map button span{display:block;font-weight:400;font-size:13px;font-variant-numeric:tabular-nums}
+.map button[data-l="1"]{background:#C3D0E6}.map button[data-l="2"]{background:#8FA8D2}
+.map button[data-l="3"]{background:#3F5FA3;color:#fff}.map button[data-l="4"]{background:var(--navy);color:#fff}
+.map button[aria-pressed=true]{background:var(--gold);color:var(--ink);box-shadow:0 0 0 3px var(--ink)}
+.cap{font-size:16px;color:var(--slate);margin:14px 0 0}
+.results{border-top:4px solid var(--ink);padding:28px 0 56px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.bar h2{margin:0}
+ul.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) 150px 100px;gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.list strong{display:block;font-size:19px;line-height:1.3}
+.list small{display:block;font-size:16px;color:var(--slate)}
+.list a[href^=tel]{white-space:nowrap;font-weight:700}
+.btn{display:inline-block;font:700 18px/1.2 'Public Sans',Arial,sans-serif;padding:15px 22px;border-radius:6px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;cursor:pointer}
+.btn.alt{background:#fff;color:var(--navy)}
+#more{margin-top:24px}
+.next{background:var(--ink);color:#fff;padding:52px 0}
+.next a{color:#fff}
+.next p:last-child{margin:0}
+.body{padding:52px 0 20px}
+.body section{margin-bottom:44px}
+.files{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}
+th code{white-space:nowrap}
+code{font:15px/1.5 Consolas,Menlo,monospace}
+.scroll{overflow-x:auto}
+li{margin-bottom:8px}
+.body ul{max-width:68ch;padding-left:22px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:16px}
+[hidden]{display:none!important}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}.finder{padding:30px 0}.list li{grid-template-columns:1fr auto}.list li>:first-child,.list li>:nth-child(2){grid-column:1/-1}}
+@media(max-width:520px){.map{gap:2px}.map button{font-size:12px}.map button span{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><p>This is not a government website. The list comes from public HUD records and does not show vacancies.</p></div></div>
+<main>
+<div class="finder"><div class="wrap">
+<h1>Find <span style="white-space:nowrap">HUD-assisted</span> senior housing near you</h1>
+<p>Search 10,187 properties in all 50 states and Washington, DC. Call the building to ask about openings and how to apply.</p>
+<div class="cols">
+<form id="f" role="search">
+<div class="field"><label for="q">City, ZIP code or building name</label><input type="search" id="q" autocomplete="off" placeholder="For example, Dayton or 45402"></div>
+<div class="field"><label for="s">State</label><select id="s"><option value="">All states</option></select></div>
+<label class="check"><input type="checkbox" id="p2"><span>Only properties in HUD's 202/811 portfolio</span></label>
+<label class="check"><input type="checkbox" id="ph"><span>Only properties with a phone number</span></label>
+<p style="margin:18px 0 0"><button type="reset" class="btn alt">Clear search</button></p>
+</form>
+<div>
+<div class="map" id="map" role="group" aria-label="Choose a state"></div>
+<p class="cap">Each square is a state, with the number of properties that match your search. Select one to see only that state.</p>
+</div>
+</div>
+</div></div>
+<div class="results"><div class="wrap">
+<div class="bar"><h2 id="count" aria-live="polite">Loading the list</h2><button type="button" class="btn alt" id="dl" hidden>Download these results</button></div>
+<ul class="list" id="list"></ul>
+<button type="button" class="btn" id="more" hidden>Show 25 more</button>
+<noscript><p>Search needs JavaScript. You can still <a href="data/hud-senior-properties.csv">download the full list as a CSV file</a>.</p></noscript>
+</div></div>
+<div class="next"><div class="wrap">
+<h2>Before you call</h2>
+<p>Each building keeps its own waiting list, and many are long or closed for a time. Our <a href="https://seniorgovbenefits.com/blog/how-to-apply-for-senior-housing-step-by-step">step-by-step application guide</a> covers the papers to have ready, and this article explains <a href="https://seniorgovbenefits.com/blog/senior-housing-with-no-waiting-list">what to do when you cannot wait</a>.</p>
+<p>Not sure you qualify? See <a href="https://seniorgovbenefits.com/tools/hud-section-202-senior-housing-locator">how Section 202 rent and income rules work</a>.</p>
+</div></div>
+<div class="body"><div class="wrap">
+<section>
+<h2>Download the data</h2>
+<p>Both files are free to reuse, including for commercial work, with credit to SeniorGovBenefits and HUD.</p>
+<div class="files"><a class="btn" href="data/hud-senior-properties.csv" download>Property list, 10,187 rows (CSV)</a><a class="btn alt" href="data/senior-housing-by-state.csv" download>State totals, 51 rows (CSV)</a></div>
+<div class="scroll"><table>
+<thead><tr><th>Column</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><th><code>hud_property_id</code></th><td>HUD's own ID for the property</td></tr>
+<tr><th><code>name</code>, <code>address</code>, <code>city</code>, <code>state</code>, <code>zip</code></th><td>Property name with HUD's internal notes removed, and its address</td></tr>
+<tr><th><code>phone</code></th><td>On-site phone number as HUD lists it. Blank for 1,600 properties where HUD has no complete number</td></tr>
+<tr><th><code>units</code></th><td>All units in the property, which can include units that are not subsidized</td></tr>
+<tr><th><code>client_group</code></th><td>HUD's label for who the property mainly serves, in HUD's words</td></tr>
+<tr><th><code>in_202_811_portfolio</code></th><td>Yes for the 2,977 properties HUD marks as having an active 202 or 811 grant or loan</td></tr>
+</tbody></table></div>
+<p style="margin-top:20px">The state file adds the population aged 65 and older, income limits and USDA rural rentals. The same figures are ranked on our <a href="https://seniorgovbenefits.com/pages/senior-housing-by-state-comparison">state comparison page</a>.</p>
+</section>
+<section>
+<h2>What the list covers</h2>
+<ul>
+<li>It includes HUD-assisted multifamily properties whose main population HUD lists as elderly. HUD labels 1,413 of them partially elderly, so not every unit is set aside for seniors.</li>
+<li>It leaves out public housing, housing vouchers, tax credit buildings with no HUD assistance, and properties HUD lists as serving families.</li>
+<li>Being listed does not mean a unit is open. HUD does not track vacancies or waiting lists for each property.</li>
+<li>Names, phone numbers and unit counts are only as current as HUD's records. We did not call the properties.</li>
+</ul>
+</section>
+<section>
+<h2>Sources and dates</h2>
+<ul>
+<li><a href="https://hudgis-hud.opendata.arcgis.com/datasets/HUD::multifamily-properties-assisted/about">HUD, Multifamily Properties - Assisted</a>. Covers September 2026. Read October 30, 2026, and checked on December 26, 2026, when HUD had made no newer edit.</li>
+<li><a href="https://www.huduser.gov/portal/datasets/il.html">HUD User, fiscal year 2026 income limits</a>. Very low income limit for one person, lowest and highest area in each state.</li>
+<li><a href="https://www.sc.egov.usda.gov/data/MFH_section_515.html">USDA Rural Development, Section 515 active projects</a>. Properties for all ages, October 2026.</li>
+<li>U.S. Census Bureau, civilian population aged 65 and older, July 1, 2025 estimate.</li>
+</ul>
+</section>
+</div></div>
+</main>
+<footer><div class="wrap"><p>Made by <a href="https://seniorgovbenefits.com/">SeniorGovBenefits</a>, an independent website that is not connected to HUD or any government agency. Files and corrections are <a href="https://github.com/Surajjha13/hud-senior-housing-data">on GitHub</a>. Data under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; the HUD records themselves are public.</p></div></footer>
+<script>
+(function(){
+var POS={AK:[1,1],ME:[1,12],VT:[2,11],NH:[2,12],WA:[3,2],ID:[3,3],MT:[3,4],ND:[3,5],MN:[3,6],IL:[3,7],WI:[3,8],MI:[3,9],NY:[3,10],RI:[3,11],MA:[3,12],OR:[4,2],NV:[4,3],WY:[4,4],SD:[4,5],IA:[4,6],IN:[4,7],OH:[4,8],PA:[4,9],NJ:[4,10],CT:[4,11],CA:[5,2],UT:[5,3],CO:[5,4],NE:[5,5],MO:[5,6],KY:[5,7],WV:[5,8],VA:[5,9],MD:[5,10],DE:[5,11],AZ:[6,3],NM:[6,4],KS:[6,5],AR:[6,6],TN:[6,7],NC:[6,8],SC:[6,9],DC:[6,10],OK:[7,5],LA:[7,6],MS:[7,7],AL:[7,8],GA:[7,9],HI:[8,1],TX:[8,5],FL:[8,10]};
+var NAMES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
+var $=function(i){return document.getElementById(i)},rows=[],head='',hits=[],shown=0,tiles={},fmt=function(n){return n.toLocaleString('en-US')};
+var order=Object.keys(NAMES).sort(function(a,b){return NAMES[a]<NAMES[b]?-1:1});
+order.forEach(function(c){$('s').add(new Option(NAMES[c],c))});
+Object.keys(POS).sort(function(a,b){return POS[a][0]-POS[b][0]||POS[a][1]-POS[b][1]}).forEach(function(c){
+  var b=document.createElement('button');b.type='button';b.style.gridArea=POS[c][0]+'/'+POS[c][1];
+  b.append(c,document.createElement('span'));b.setAttribute('aria-pressed','false');
+  b.onclick=function(){$('s').value=$('s').value===c?'':c;run()};tiles[c]=b;$('map').append(b)});
+function cells(line){var o=[],m,re=/("(?:[^"]|"")*"|[^,]*)(,|$)/g;while((m=re.exec(line))){o.push(m[1][0]==='"'?m[1].slice(1,-1).replace(/""/g,'"'):m[1]);if(!m[2])break}return o}
+function el(t,x,p){var e=document.createElement(t);if(x)e.textContent=x;if(p)p.append(e);return e}
+function norm(s){return s.toLowerCase().replace(/[.,'’-]/g,' ').replace(/\bsaint\b/g,'st').replace(/\s+/g,' ').trim()}
+function run(){
+  var words=norm($('q').value).split(' ').filter(Boolean),st=$('s').value,n={};
+  var all=rows.filter(function(r){
+    if($('p2').checked&&r.c[9]!=='yes')return false;
+    if($('ph').checked&&!r.c[6])return false;
+    if(!words.every(function(w){return /^\d+$/.test(w)?r.c[5].indexOf(w)===0||r.t.indexOf(' '+w+' ')>=0:r.t.indexOf(' '+w)>=0}))return false;
+    n[r.c[4]]=(n[r.c[4]]||0)+1;return true});
+  hits=st?all.filter(function(r){return r.c[4]===st}):all;
+  var max=Math.max.apply(0,Object.values(n).concat(1));
+  for(var c in tiles){var k=n[c]||0,b=tiles[c];b.lastChild.textContent=fmt(k);b.dataset.l=k?Math.min(4,Math.ceil(4*Math.sqrt(k/max))):0;
+    b.setAttribute('aria-pressed',c===st);b.setAttribute('aria-label',NAMES[c]+', '+fmt(k)+(k===1?' property':' properties'))}
+  $('count').textContent=hits.length?fmt(hits.length)+(hits.length===1?' property':' properties')+(st?' in '+NAMES[st]:''):'No properties match. Try only the city name, or clear the state.';
+  $('dl').hidden=!hits.length;$('list').textContent='';shown=0;more()}
+function more(){
+  hits.slice(shown,shown+25).forEach(function(r){var c=r.c,li=el('li','',$('list')),a=el('div','',li);
+    el('strong',c[1],a);if(/^partially/i.test(c[8]))el('small','Partly for seniors',a);if(c[9]==='yes')el('small','In the 202/811 portfolio',a);
+    el('div',(c[2]?c[2]+', ':'')+c[3]+', '+c[4]+' '+c[5],li);
+    var p=el('div','',li);if(c[6]){el('a',c[6],p).href='tel:+1'+c[6].replace(/-/g,'')}else p.textContent='No phone listed';
+    el('div',c[7]?c[7]+(c[7]==='1'?' unit':' units'):'',li)});
+  shown=Math.min(shown+25,hits.length);$('more').hidden=shown>=hits.length}
+$('more').onclick=function(){var i=shown;more();var l=$('list').children[i];if(l){l.tabIndex=-1;l.focus({preventScroll:true})}};
+$('f').onsubmit=function(e){e.preventDefault()};
+$('f').onreset=function(){setTimeout(run)};
+var t;$('q').oninput=function(){clearTimeout(t);t=setTimeout(run,150)};
+['s','p2','ph'].forEach(function(i){$(i).onchange=run});
+$('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([head+'\n'+hits.map(function(r){return r.l}).join('\n')+'\n'],{type:'text/csv'}));a.download='senior-housing-results.csv';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1e3)};
+fetch('data/hud-senior-properties.csv').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){
+  var L=x.trim().split('\n');head=L.shift();
+  rows=L.map(function(l){var c=cells(l);return{l:l,c:c,t:' '+norm(c[1]+' '+c[3]+' '+c[5]+' '+c[4]+' '+NAMES[c[4]])+' '}});
+  var m=location.hash.slice(1).toUpperCase();if(NAMES[m])$('s').value=m;run()
+}).catch(function(){$('count').textContent='The list did not load. Refresh the page, or download the CSV file below.'});
+})();
+</script>
+</body>
+</html>
